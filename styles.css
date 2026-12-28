@@ -149,8 +149,16 @@ html, body {
 .stage-col {
   display: flex;
   flex-direction: column;
-  padding: 20px 28px 28px;
+  padding: 16px 28px 20px;
   min-width: 0;
+}
+
+@media (min-width: 981px) {
+  .stage-col {
+    position: sticky;
+    top: 57px;
+    height: calc(100vh - 57px);
+  }
 }
 
 .stage-bar {
