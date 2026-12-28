@@ -393,7 +393,7 @@ function exportProPng() {
       }
       triggerDownload(
         pngBlob,
-        `yeargrid-2027-${state.layout}-${state.size}-${state.palette}-300dpi.png`
+        `yeargrid-2027-${state.layout}-${state.size}-${state.palette}-3600px.png`
       );
       showToast(`Downloaded High-Res PNG (${pxW}×${pxH}px)`);
     }, "image/png");

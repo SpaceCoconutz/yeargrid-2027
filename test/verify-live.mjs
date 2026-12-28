@@ -104,7 +104,7 @@ try {
     const s = buf.toString("utf8");
     assert.ok(s.startsWith("<svg ") && s.endsWith("</svg>"));
   });
-  const dlProPng = await testDownload("#btn-pro-png", "Pro 300 DPI PNG", (buf) => {
+  const dlProPng = await testDownload("#btn-pro-png", "Pro high-res PNG", (buf) => {
     assert.equal(buf[0], 0x89);
     assert.equal(buf[1], 0x50);
     assert.equal(buf[2], 0x4e);
