@@ -9,15 +9,15 @@ import {
   UNLOCK_TOKEN,
   STORAGE_KEY,
   PRO_STORAGE_KEY,
-} from "./config.js";
-import { formatReadableDate } from "./calendar2027.js";
+} from "./config.js?v=2";
+import { formatReadableDate } from "./calendar2027.js?v=2";
 import {
   buildPosterScene,
   renderSceneToSvg,
   buildDeskPlannerPages,
   getPageDimensions,
-} from "./poster-renderer.js";
-import { buildPdfBytes } from "./pdf-writer.js";
+} from "./poster-renderer.js?v=2";
+import { buildPdfBytes } from "./pdf-writer.js?v=2";
 
 // ---- State & Persistence ----
 function loadState() {

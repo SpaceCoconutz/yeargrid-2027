@@ -102,14 +102,14 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css?v=2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Crect x='5' y='5' width='10' height='10' fill='%23F6F2E9'/%3E%3Crect x='17' y='5' width='10' height='10' fill='%23C84B31'/%3E%3Crect x='5' y='17' width='10' height='10' fill='%23F6F2E9'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23F6F2E9'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../content.css">
+  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="../content.css?v=2">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar guide-topbar no-print">
     <div class="topbar-left">
       <a class="brand-link" href="../">
@@ -127,25 +127,41 @@
     </div>
   </header>
 
-  <main class="guide">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="../">YearGrid 2027</a></li>
-        <li aria-current="page">2027 calendar, holidays & ISO weeks</li>
-      </ol>
-    </nav>
+  <main class="guide" id="main">
+    <div class="guide-hero-grid">
+      <div class="guide-intro">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../">YearGrid 2027</a></li>
+          <li aria-current="page">2027 calendar, holidays & ISO weeks</li>
+        </ol>
+      </nav>
 
-    <h1>2027 Calendar: Holidays, Long Weekends &amp; ISO Weeks</h1>
-    <p class="answer">2027 starts on Friday, January 1 and ends on Friday, December 31, with 365 days. Below are the 2027 US federal holidays with observed dates, the long weekends, every ISO week, and key dates such as Easter and Thanksgiving.</p>
-    <div class="guide-actions">
-      <a class="btn btn-accent" href="../?layout=editorial">Design a 2027 calendar with holidays</a>
-      <a class="btn btn-outline" href="#holidays">Jump to holidays</a>
+      <h1>2027 Calendar: Holidays, Long Weekends &amp; ISO Weeks</h1>
+      <p class="answer">2027 starts on Friday, January 1 and ends on Friday, December 31, with 365 days. Below are the 2027 US federal holidays with observed dates, the long weekends, every ISO week, and key dates such as Easter and Thanksgiving.</p>
+      <div class="guide-actions">
+        <a class="btn btn-accent" href="../?layout=editorial">Design a 2027 calendar with holidays</a>
+        <a class="btn btn-outline" href="#holidays">Jump to holidays</a>
+      </div>
+      </div>
+      <figure class="guide-hero portrait">
+        <img src="../posters/editorial-cream.svg" alt="YearGrid 2027 12-month editorial calendar poster in Archival Cream with holidays and milestones" width="1200" height="1800" decoding="async">
+        <figcaption>YearGrid 12-Month Editorial layout, Archival Cream palette, with sample milestones</figcaption>
+      </figure>
     </div>
 
-    <figure class="guide-hero portrait">
-      <img src="../posters/editorial-cream.svg" alt="YearGrid 2027 12-month editorial calendar poster in Archival Cream with holidays and milestones" width="1200" height="1800" decoding="async">
-      <figcaption>YearGrid 12-Month Editorial layout, Archival Cream palette, with sample milestones</figcaption>
-    </figure>
+    <nav class="on-this-page" aria-label="On this page">
+      <span class="on-this-page-label">On this page</span>
+      <ul>
+        <li><a href="#facts-title">At a glance</a></li>
+        <li><a href="#months3-title">Months</a></li>
+        <li><a href="#quarters-title">Quarters</a></li>
+        <li><a href="#holidays">Federal holidays</a></li>
+        <li><a href="#long-weekends">Long weekends</a></li>
+        <li><a href="#key-title">Key dates</a></li>
+        <li><a href="#iso-weeks">ISO weeks</a></li>
+      </ul>
+    </nav>
 
     <section aria-labelledby="facts-title">
       <h2 id="facts-title">2027 at a glance</h2>
@@ -153,13 +169,13 @@
       <table>
         <thead><tr><th scope="col">Fact</th><th scope="col" class="wrap">2027</th></tr></thead>
         <tbody>
-        <tr><td>First day</td><td class="wrap">Friday, January 1, 2027</td></tr>
-        <tr><td>Last day</td><td class="wrap">Friday, December 31, 2027</td></tr>
+        <tr><td>First day</td><td class="wrap">Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr><td>Last day</td><td class="wrap">Friday, December&nbsp;31,&nbsp;2027</td></tr>
         <tr><td>Days</td><td class="wrap">365 (not a leap year)</td></tr>
         <tr><td>Weekdays (Monday&ndash;Friday)</td><td class="wrap">261</td></tr>
         <tr><td>Weekend days (Saturday and Sunday)</td><td class="wrap">104</td></tr>
-        <tr><td>ISO weeks in the ISO year 2027</td><td class="wrap">52 (Monday, January 4, 2027 to Sunday, January 2, 2028)</td></tr>
-        <tr><td>ISO week of January 1, 2027</td><td class="wrap">Week 53 of 2026</td></tr>
+        <tr><td>ISO weeks in the ISO year 2027</td><td class="wrap">52 (Monday, January&nbsp;4,&nbsp;2027 to Sunday, January&nbsp;2,&nbsp;2028)</td></tr>
+        <tr><td>ISO week of January&nbsp;1,&nbsp;2027</td><td class="wrap">Week 53 of 2026</td></tr>
         </tbody>
       </table>
       </div>
@@ -168,21 +184,21 @@
     <section aria-labelledby="months3-title">
       <h2 id="months3-title">Months of 2027</h2>
       <div class="table-wrap">
-      <table>
+      <table class="stack cols-5">
         <thead><tr><th scope="col">Month</th><th scope="col">Days</th><th scope="col">Starts on</th><th scope="col">Ends on</th><th scope="col">ISO weeks</th></tr></thead>
         <tbody>
-        <tr><td>January</td><td>31</td><td>Friday</td><td>Sunday</td><td>53 (2026) &ndash; 4</td></tr>
-        <tr><td>February</td><td>28</td><td>Monday</td><td>Sunday</td><td>5 &ndash; 8</td></tr>
-        <tr><td>March</td><td>31</td><td>Monday</td><td>Wednesday</td><td>9 &ndash; 13</td></tr>
-        <tr><td>April</td><td>30</td><td>Thursday</td><td>Friday</td><td>13 &ndash; 17</td></tr>
-        <tr><td>May</td><td>31</td><td>Saturday</td><td>Monday</td><td>17 &ndash; 22</td></tr>
-        <tr><td>June</td><td>30</td><td>Tuesday</td><td>Wednesday</td><td>22 &ndash; 26</td></tr>
-        <tr><td>July</td><td>31</td><td>Thursday</td><td>Saturday</td><td>26 &ndash; 30</td></tr>
-        <tr><td>August</td><td>31</td><td>Sunday</td><td>Tuesday</td><td>30 &ndash; 35</td></tr>
-        <tr><td>September</td><td>30</td><td>Wednesday</td><td>Thursday</td><td>35 &ndash; 39</td></tr>
-        <tr><td>October</td><td>31</td><td>Friday</td><td>Sunday</td><td>39 &ndash; 43</td></tr>
-        <tr><td>November</td><td>30</td><td>Monday</td><td>Tuesday</td><td>44 &ndash; 48</td></tr>
-        <tr><td>December</td><td>31</td><td>Wednesday</td><td>Friday</td><td>48 &ndash; 52</td></tr>
+        <tr><td data-label="Month">January</td><td data-label="Days">31</td><td data-label="Starts on">Friday</td><td data-label="Ends on">Sunday</td><td data-label="ISO weeks">53 (2026) &ndash; 4</td></tr>
+        <tr><td data-label="Month">February</td><td data-label="Days">28</td><td data-label="Starts on">Monday</td><td data-label="Ends on">Sunday</td><td data-label="ISO weeks">5 &ndash; 8</td></tr>
+        <tr><td data-label="Month">March</td><td data-label="Days">31</td><td data-label="Starts on">Monday</td><td data-label="Ends on">Wednesday</td><td data-label="ISO weeks">9 &ndash; 13</td></tr>
+        <tr><td data-label="Month">April</td><td data-label="Days">30</td><td data-label="Starts on">Thursday</td><td data-label="Ends on">Friday</td><td data-label="ISO weeks">13 &ndash; 17</td></tr>
+        <tr><td data-label="Month">May</td><td data-label="Days">31</td><td data-label="Starts on">Saturday</td><td data-label="Ends on">Monday</td><td data-label="ISO weeks">17 &ndash; 22</td></tr>
+        <tr><td data-label="Month">June</td><td data-label="Days">30</td><td data-label="Starts on">Tuesday</td><td data-label="Ends on">Wednesday</td><td data-label="ISO weeks">22 &ndash; 26</td></tr>
+        <tr><td data-label="Month">July</td><td data-label="Days">31</td><td data-label="Starts on">Thursday</td><td data-label="Ends on">Saturday</td><td data-label="ISO weeks">26 &ndash; 30</td></tr>
+        <tr><td data-label="Month">August</td><td data-label="Days">31</td><td data-label="Starts on">Sunday</td><td data-label="Ends on">Tuesday</td><td data-label="ISO weeks">30 &ndash; 35</td></tr>
+        <tr><td data-label="Month">September</td><td data-label="Days">30</td><td data-label="Starts on">Wednesday</td><td data-label="Ends on">Thursday</td><td data-label="ISO weeks">35 &ndash; 39</td></tr>
+        <tr><td data-label="Month">October</td><td data-label="Days">31</td><td data-label="Starts on">Friday</td><td data-label="Ends on">Sunday</td><td data-label="ISO weeks">39 &ndash; 43</td></tr>
+        <tr><td data-label="Month">November</td><td data-label="Days">30</td><td data-label="Starts on">Monday</td><td data-label="Ends on">Tuesday</td><td data-label="ISO weeks">44 &ndash; 48</td></tr>
+        <tr><td data-label="Month">December</td><td data-label="Days">31</td><td data-label="Starts on">Wednesday</td><td data-label="Ends on">Friday</td><td data-label="ISO weeks">48 &ndash; 52</td></tr>
         </tbody>
       </table>
       </div>
@@ -191,13 +207,13 @@
     <section aria-labelledby="quarters-title">
       <h2 id="quarters-title">Quarters of 2027</h2>
       <div class="table-wrap">
-      <table>
+      <table class="stack cols-4">
         <thead><tr><th scope="col">Quarter</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Days</th></tr></thead>
         <tbody>
-        <tr><td>Q1</td><td>Friday, January 1</td><td>Wednesday, March 31</td><td>90</td></tr>
-        <tr><td>Q2</td><td>Thursday, April 1</td><td>Wednesday, June 30</td><td>91</td></tr>
-        <tr><td>Q3</td><td>Thursday, July 1</td><td>Thursday, September 30</td><td>92</td></tr>
-        <tr><td>Q4</td><td>Friday, October 1</td><td>Friday, December 31</td><td>92</td></tr>
+        <tr><td data-label="Quarter">Q1</td><td data-label="Starts">Friday, January 1</td><td data-label="Ends">Wednesday, March 31</td><td data-label="Days">90</td></tr>
+        <tr><td data-label="Quarter">Q2</td><td data-label="Starts">Thursday, April 1</td><td data-label="Ends">Wednesday, June 30</td><td data-label="Days">91</td></tr>
+        <tr><td data-label="Quarter">Q3</td><td data-label="Starts">Thursday, July 1</td><td data-label="Ends">Thursday, September 30</td><td data-label="Days">92</td></tr>
+        <tr><td data-label="Quarter">Q4</td><td data-label="Starts">Friday, October 1</td><td data-label="Ends">Friday, December 31</td><td data-label="Days">92</td></tr>
         </tbody>
       </table>
       </div>
@@ -205,23 +221,23 @@
 
     <section aria-labelledby="holidays-title" id="holidays">
       <h2 id="holidays-title">US federal holidays in 2027</h2>
-      <p>These are the federal holidays listed by the U.S. Office of Personnel Management. When a holiday falls on a Saturday, most federal employees observe it on the Friday before; when it falls on a Sunday, they observe it on the Monday after. The 2028 New Year's Day holiday is included because it is observed on Friday, December 31, 2027.</p>
+      <p>These are the federal holidays listed by the U.S. Office of Personnel Management. When a holiday falls on a Saturday, most federal employees observe it on the Friday before; when it falls on a Sunday, they observe it on the Monday after. The 2028 New Year’s Day holiday is included because it is observed on Friday, December 31, 2027.</p>
       <div class="table-wrap">
-      <table>
+      <table class="stack cols-3">
         <thead><tr><th scope="col" class="wrap">Holiday</th><th scope="col">Date</th><th scope="col">Observed (federal)</th></tr></thead>
         <tbody>
-        <tr><td class="wrap">New Year's Day</td><td>Friday, January 1, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Birthday of Martin Luther King, Jr.</td><td>Monday, January 18, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Washington's Birthday</td><td>Monday, February 15, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Memorial Day</td><td>Monday, May 31, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Juneteenth National Independence Day</td><td>Saturday, June 19, 2027</td><td>Friday, June 18, 2027</td></tr>
-        <tr><td class="wrap">Independence Day</td><td>Sunday, July 4, 2027</td><td>Monday, July 5, 2027</td></tr>
-        <tr><td class="wrap">Labor Day</td><td>Monday, September 6, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Columbus Day</td><td>Monday, October 11, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Veterans Day</td><td>Thursday, November 11, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Thanksgiving Day</td><td>Thursday, November 25, 2027</td><td>Same day</td></tr>
-        <tr><td class="wrap">Christmas Day</td><td>Saturday, December 25, 2027</td><td>Friday, December 24, 2027</td></tr>
-        <tr><td class="wrap">New Year's Day (2028)</td><td>Saturday, January 1, 2028</td><td>Friday, December 31, 2027</td></tr>
+        <tr><td class="wrap" data-label="Holiday">New Year’s Day</td><td data-label="Date">Friday, January&nbsp;1,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Birthday of Martin Luther King, Jr.</td><td data-label="Date">Monday, January&nbsp;18,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Washington’s Birthday</td><td data-label="Date">Monday, February&nbsp;15,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Memorial Day</td><td data-label="Date">Monday, May&nbsp;31,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Juneteenth National Independence Day</td><td data-label="Date">Saturday, June&nbsp;19,&nbsp;2027</td><td data-label="Observed (federal)">Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Independence Day</td><td data-label="Date">Sunday, July&nbsp;4,&nbsp;2027</td><td data-label="Observed (federal)">Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Labor Day</td><td data-label="Date">Monday, September&nbsp;6,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Columbus Day</td><td data-label="Date">Monday, October&nbsp;11,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Veterans Day</td><td data-label="Date">Thursday, November&nbsp;11,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Thanksgiving Day</td><td data-label="Date">Thursday, November&nbsp;25,&nbsp;2027</td><td data-label="Observed (federal)">Same day</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Christmas Day</td><td data-label="Date">Saturday, December&nbsp;25,&nbsp;2027</td><td data-label="Observed (federal)">Friday, December&nbsp;24,&nbsp;2027</td></tr>
+        <tr><td class="wrap" data-label="Holiday">New Year’s Day (2028)</td><td data-label="Date">Saturday, January&nbsp;1,&nbsp;2028</td><td data-label="Observed (federal)">Friday, December&nbsp;31,&nbsp;2027</td></tr>
         </tbody>
       </table>
       </div>
@@ -232,19 +248,19 @@
       <h2 id="lw-title">2027 long weekends</h2>
       <p>A federal holiday observed on a Monday gives a Saturday-to-Monday weekend, and one observed on a Friday gives a Friday-to-Sunday weekend. In 2027 there are 10 of these three-day weekends.</p>
       <div class="table-wrap">
-      <table>
+      <table class="stack cols-3">
         <thead><tr><th scope="col" class="wrap">Holiday</th><th scope="col">Long weekend</th><th scope="col">Days</th></tr></thead>
         <tbody>
-        <tr><td class="wrap">New Year's Day</td><td>January 1&ndash;3</td><td>Friday to Sunday</td></tr>
-        <tr><td class="wrap">Birthday of Martin Luther King, Jr.</td><td>January 16&ndash;18</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Washington's Birthday</td><td>February 13&ndash;15</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Memorial Day</td><td>May 29&ndash;31</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Juneteenth National Independence Day</td><td>June 18&ndash;20</td><td>Friday to Sunday</td></tr>
-        <tr><td class="wrap">Independence Day</td><td>July 3&ndash;5</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Labor Day</td><td>September 4&ndash;6</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Columbus Day</td><td>October 9&ndash;11</td><td>Saturday to Monday</td></tr>
-        <tr><td class="wrap">Christmas Day</td><td>December 24&ndash;26</td><td>Friday to Sunday</td></tr>
-        <tr><td class="wrap">New Year's Day (2028)</td><td>December 31, 2027 &ndash; January 2, 2028</td><td>Friday to Sunday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">New Year’s Day</td><td data-label="Long weekend">January 1&ndash;3</td><td data-label="Days">Friday to Sunday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Birthday of Martin Luther King, Jr.</td><td data-label="Long weekend">January 16&ndash;18</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Washington’s Birthday</td><td data-label="Long weekend">February 13&ndash;15</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Memorial Day</td><td data-label="Long weekend">May 29&ndash;31</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Juneteenth National Independence Day</td><td data-label="Long weekend">June 18&ndash;20</td><td data-label="Days">Friday to Sunday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Independence Day</td><td data-label="Long weekend">July 3&ndash;5</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Labor Day</td><td data-label="Long weekend">September 4&ndash;6</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Columbus Day</td><td data-label="Long weekend">October 9&ndash;11</td><td data-label="Days">Saturday to Monday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">Christmas Day</td><td data-label="Long weekend">December 24&ndash;26</td><td data-label="Days">Friday to Sunday</td></tr>
+        <tr><td class="wrap" data-label="Holiday">New Year’s Day (2028)</td><td data-label="Long weekend">December&nbsp;31,&nbsp;2027 &ndash; January&nbsp;2,&nbsp;2028</td><td data-label="Days">Friday to Sunday</td></tr>
         </tbody>
       </table>
       </div>
@@ -257,22 +273,22 @@
       <table>
         <thead><tr><th scope="col" class="wrap">Date</th><th scope="col">Day</th></tr></thead>
         <tbody>
-        <tr><td class="wrap">New Year's Day</td><td>Friday, January 1, 2027</td></tr>
-        <tr><td class="wrap">Valentine's Day</td><td>Sunday, February 14, 2027</td></tr>
-        <tr><td class="wrap">Daylight saving time begins (US)</td><td>Sunday, March 14, 2027</td></tr>
-        <tr><td class="wrap">St. Patrick's Day</td><td>Wednesday, March 17, 2027</td></tr>
-        <tr><td class="wrap">Good Friday</td><td>Friday, March 26, 2027</td></tr>
-        <tr><td class="wrap">Easter Sunday</td><td>Sunday, March 28, 2027</td></tr>
-        <tr><td class="wrap">Mother's Day (US)</td><td>Sunday, May 9, 2027</td></tr>
-        <tr><td class="wrap">Father's Day (US)</td><td>Sunday, June 20, 2027</td></tr>
-        <tr><td class="wrap">Juneteenth</td><td>Saturday, June 19, 2027</td></tr>
-        <tr><td class="wrap">Independence Day</td><td>Sunday, July 4, 2027</td></tr>
-        <tr><td class="wrap">Halloween</td><td>Sunday, October 31, 2027</td></tr>
-        <tr><td class="wrap">Daylight saving time ends (US)</td><td>Sunday, November 7, 2027</td></tr>
-        <tr><td class="wrap">Thanksgiving Day</td><td>Thursday, November 25, 2027</td></tr>
-        <tr><td class="wrap">Christmas Eve</td><td>Friday, December 24, 2027</td></tr>
-        <tr><td class="wrap">Christmas Day</td><td>Saturday, December 25, 2027</td></tr>
-        <tr><td class="wrap">New Year's Eve</td><td>Friday, December 31, 2027</td></tr>
+        <tr><td class="wrap">New Year’s Day</td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Valentine’s Day</td><td>Sunday, February&nbsp;14,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Daylight saving time begins (US)</td><td>Sunday, March&nbsp;14,&nbsp;2027</td></tr>
+        <tr><td class="wrap">St. Patrick’s Day</td><td>Wednesday, March&nbsp;17,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Good Friday</td><td>Friday, March&nbsp;26,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Easter Sunday</td><td>Sunday, March&nbsp;28,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Mother’s Day (US)</td><td>Sunday, May&nbsp;9,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Father’s Day (US)</td><td>Sunday, June&nbsp;20,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Juneteenth</td><td>Saturday, June&nbsp;19,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Independence Day</td><td>Sunday, July&nbsp;4,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Halloween</td><td>Sunday, October&nbsp;31,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Daylight saving time ends (US)</td><td>Sunday, November&nbsp;7,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Thanksgiving Day</td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Christmas Eve</td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
+        <tr><td class="wrap">Christmas Day</td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
+        <tr><td class="wrap">New Year’s Eve</td><td>Friday, December&nbsp;31,&nbsp;2027</td></tr>
         </tbody>
       </table>
       </div>
@@ -283,61 +299,61 @@
       <h2 id="iso-title">ISO week numbers for 2027</h2>
       <p>ISO weeks start on Monday, and ISO week 1 is the week that contains January 4. The ISO year 2027 starts on Monday, January 4, 2027 and ends on Sunday, January 2, 2028.</p>
       <div class="table-wrap">
-      <table>
+      <table class="stack cols-3 iso-table">
         <thead><tr><th scope="col">ISO week</th><th scope="col">Monday</th><th scope="col">Sunday</th></tr></thead>
         <tbody>
-        <tr><td>1</td><td>Monday, January 4</td><td>Sunday, January 10, 2027</td></tr>
-        <tr><td>2</td><td>Monday, January 11</td><td>Sunday, January 17, 2027</td></tr>
-        <tr><td>3</td><td>Monday, January 18</td><td>Sunday, January 24, 2027</td></tr>
-        <tr><td>4</td><td>Monday, January 25</td><td>Sunday, January 31, 2027</td></tr>
-        <tr><td>5</td><td>Monday, February 1</td><td>Sunday, February 7, 2027</td></tr>
-        <tr><td>6</td><td>Monday, February 8</td><td>Sunday, February 14, 2027</td></tr>
-        <tr><td>7</td><td>Monday, February 15</td><td>Sunday, February 21, 2027</td></tr>
-        <tr><td>8</td><td>Monday, February 22</td><td>Sunday, February 28, 2027</td></tr>
-        <tr><td>9</td><td>Monday, March 1</td><td>Sunday, March 7, 2027</td></tr>
-        <tr><td>10</td><td>Monday, March 8</td><td>Sunday, March 14, 2027</td></tr>
-        <tr><td>11</td><td>Monday, March 15</td><td>Sunday, March 21, 2027</td></tr>
-        <tr><td>12</td><td>Monday, March 22</td><td>Sunday, March 28, 2027</td></tr>
-        <tr><td>13</td><td>Monday, March 29</td><td>Sunday, April 4, 2027</td></tr>
-        <tr><td>14</td><td>Monday, April 5</td><td>Sunday, April 11, 2027</td></tr>
-        <tr><td>15</td><td>Monday, April 12</td><td>Sunday, April 18, 2027</td></tr>
-        <tr><td>16</td><td>Monday, April 19</td><td>Sunday, April 25, 2027</td></tr>
-        <tr><td>17</td><td>Monday, April 26</td><td>Sunday, May 2, 2027</td></tr>
-        <tr><td>18</td><td>Monday, May 3</td><td>Sunday, May 9, 2027</td></tr>
-        <tr><td>19</td><td>Monday, May 10</td><td>Sunday, May 16, 2027</td></tr>
-        <tr><td>20</td><td>Monday, May 17</td><td>Sunday, May 23, 2027</td></tr>
-        <tr><td>21</td><td>Monday, May 24</td><td>Sunday, May 30, 2027</td></tr>
-        <tr><td>22</td><td>Monday, May 31</td><td>Sunday, June 6, 2027</td></tr>
-        <tr><td>23</td><td>Monday, June 7</td><td>Sunday, June 13, 2027</td></tr>
-        <tr><td>24</td><td>Monday, June 14</td><td>Sunday, June 20, 2027</td></tr>
-        <tr><td>25</td><td>Monday, June 21</td><td>Sunday, June 27, 2027</td></tr>
-        <tr><td>26</td><td>Monday, June 28</td><td>Sunday, July 4, 2027</td></tr>
-        <tr><td>27</td><td>Monday, July 5</td><td>Sunday, July 11, 2027</td></tr>
-        <tr><td>28</td><td>Monday, July 12</td><td>Sunday, July 18, 2027</td></tr>
-        <tr><td>29</td><td>Monday, July 19</td><td>Sunday, July 25, 2027</td></tr>
-        <tr><td>30</td><td>Monday, July 26</td><td>Sunday, August 1, 2027</td></tr>
-        <tr><td>31</td><td>Monday, August 2</td><td>Sunday, August 8, 2027</td></tr>
-        <tr><td>32</td><td>Monday, August 9</td><td>Sunday, August 15, 2027</td></tr>
-        <tr><td>33</td><td>Monday, August 16</td><td>Sunday, August 22, 2027</td></tr>
-        <tr><td>34</td><td>Monday, August 23</td><td>Sunday, August 29, 2027</td></tr>
-        <tr><td>35</td><td>Monday, August 30</td><td>Sunday, September 5, 2027</td></tr>
-        <tr><td>36</td><td>Monday, September 6</td><td>Sunday, September 12, 2027</td></tr>
-        <tr><td>37</td><td>Monday, September 13</td><td>Sunday, September 19, 2027</td></tr>
-        <tr><td>38</td><td>Monday, September 20</td><td>Sunday, September 26, 2027</td></tr>
-        <tr><td>39</td><td>Monday, September 27</td><td>Sunday, October 3, 2027</td></tr>
-        <tr><td>40</td><td>Monday, October 4</td><td>Sunday, October 10, 2027</td></tr>
-        <tr><td>41</td><td>Monday, October 11</td><td>Sunday, October 17, 2027</td></tr>
-        <tr><td>42</td><td>Monday, October 18</td><td>Sunday, October 24, 2027</td></tr>
-        <tr><td>43</td><td>Monday, October 25</td><td>Sunday, October 31, 2027</td></tr>
-        <tr><td>44</td><td>Monday, November 1</td><td>Sunday, November 7, 2027</td></tr>
-        <tr><td>45</td><td>Monday, November 8</td><td>Sunday, November 14, 2027</td></tr>
-        <tr><td>46</td><td>Monday, November 15</td><td>Sunday, November 21, 2027</td></tr>
-        <tr><td>47</td><td>Monday, November 22</td><td>Sunday, November 28, 2027</td></tr>
-        <tr><td>48</td><td>Monday, November 29</td><td>Sunday, December 5, 2027</td></tr>
-        <tr><td>49</td><td>Monday, December 6</td><td>Sunday, December 12, 2027</td></tr>
-        <tr><td>50</td><td>Monday, December 13</td><td>Sunday, December 19, 2027</td></tr>
-        <tr><td>51</td><td>Monday, December 20</td><td>Sunday, December 26, 2027</td></tr>
-        <tr><td>52</td><td>Monday, December 27</td><td>Sunday, January 2, 2028</td></tr>
+        <tr><td data-label="ISO week">1</td><td data-label="Monday"><span class="d-long">Monday, January 4</span><span class="d-short">Jan&nbsp;4</span></td><td data-label="Sunday"><span class="d-long">Sunday, January&nbsp;10,&nbsp;2027</span><span class="d-short">Jan&nbsp;10</span></td></tr>
+        <tr><td data-label="ISO week">2</td><td data-label="Monday"><span class="d-long">Monday, January 11</span><span class="d-short">Jan&nbsp;11</span></td><td data-label="Sunday"><span class="d-long">Sunday, January&nbsp;17,&nbsp;2027</span><span class="d-short">Jan&nbsp;17</span></td></tr>
+        <tr><td data-label="ISO week">3</td><td data-label="Monday"><span class="d-long">Monday, January 18</span><span class="d-short">Jan&nbsp;18</span></td><td data-label="Sunday"><span class="d-long">Sunday, January&nbsp;24,&nbsp;2027</span><span class="d-short">Jan&nbsp;24</span></td></tr>
+        <tr><td data-label="ISO week">4</td><td data-label="Monday"><span class="d-long">Monday, January 25</span><span class="d-short">Jan&nbsp;25</span></td><td data-label="Sunday"><span class="d-long">Sunday, January&nbsp;31,&nbsp;2027</span><span class="d-short">Jan&nbsp;31</span></td></tr>
+        <tr><td data-label="ISO week">5</td><td data-label="Monday"><span class="d-long">Monday, February 1</span><span class="d-short">Feb&nbsp;1</span></td><td data-label="Sunday"><span class="d-long">Sunday, February&nbsp;7,&nbsp;2027</span><span class="d-short">Feb&nbsp;7</span></td></tr>
+        <tr><td data-label="ISO week">6</td><td data-label="Monday"><span class="d-long">Monday, February 8</span><span class="d-short">Feb&nbsp;8</span></td><td data-label="Sunday"><span class="d-long">Sunday, February&nbsp;14,&nbsp;2027</span><span class="d-short">Feb&nbsp;14</span></td></tr>
+        <tr><td data-label="ISO week">7</td><td data-label="Monday"><span class="d-long">Monday, February 15</span><span class="d-short">Feb&nbsp;15</span></td><td data-label="Sunday"><span class="d-long">Sunday, February&nbsp;21,&nbsp;2027</span><span class="d-short">Feb&nbsp;21</span></td></tr>
+        <tr><td data-label="ISO week">8</td><td data-label="Monday"><span class="d-long">Monday, February 22</span><span class="d-short">Feb&nbsp;22</span></td><td data-label="Sunday"><span class="d-long">Sunday, February&nbsp;28,&nbsp;2027</span><span class="d-short">Feb&nbsp;28</span></td></tr>
+        <tr><td data-label="ISO week">9</td><td data-label="Monday"><span class="d-long">Monday, March 1</span><span class="d-short">Mar&nbsp;1</span></td><td data-label="Sunday"><span class="d-long">Sunday, March&nbsp;7,&nbsp;2027</span><span class="d-short">Mar&nbsp;7</span></td></tr>
+        <tr><td data-label="ISO week">10</td><td data-label="Monday"><span class="d-long">Monday, March 8</span><span class="d-short">Mar&nbsp;8</span></td><td data-label="Sunday"><span class="d-long">Sunday, March&nbsp;14,&nbsp;2027</span><span class="d-short">Mar&nbsp;14</span></td></tr>
+        <tr><td data-label="ISO week">11</td><td data-label="Monday"><span class="d-long">Monday, March 15</span><span class="d-short">Mar&nbsp;15</span></td><td data-label="Sunday"><span class="d-long">Sunday, March&nbsp;21,&nbsp;2027</span><span class="d-short">Mar&nbsp;21</span></td></tr>
+        <tr><td data-label="ISO week">12</td><td data-label="Monday"><span class="d-long">Monday, March 22</span><span class="d-short">Mar&nbsp;22</span></td><td data-label="Sunday"><span class="d-long">Sunday, March&nbsp;28,&nbsp;2027</span><span class="d-short">Mar&nbsp;28</span></td></tr>
+        <tr><td data-label="ISO week">13</td><td data-label="Monday"><span class="d-long">Monday, March 29</span><span class="d-short">Mar&nbsp;29</span></td><td data-label="Sunday"><span class="d-long">Sunday, April&nbsp;4,&nbsp;2027</span><span class="d-short">Apr&nbsp;4</span></td></tr>
+        <tr><td data-label="ISO week">14</td><td data-label="Monday"><span class="d-long">Monday, April 5</span><span class="d-short">Apr&nbsp;5</span></td><td data-label="Sunday"><span class="d-long">Sunday, April&nbsp;11,&nbsp;2027</span><span class="d-short">Apr&nbsp;11</span></td></tr>
+        <tr><td data-label="ISO week">15</td><td data-label="Monday"><span class="d-long">Monday, April 12</span><span class="d-short">Apr&nbsp;12</span></td><td data-label="Sunday"><span class="d-long">Sunday, April&nbsp;18,&nbsp;2027</span><span class="d-short">Apr&nbsp;18</span></td></tr>
+        <tr><td data-label="ISO week">16</td><td data-label="Monday"><span class="d-long">Monday, April 19</span><span class="d-short">Apr&nbsp;19</span></td><td data-label="Sunday"><span class="d-long">Sunday, April&nbsp;25,&nbsp;2027</span><span class="d-short">Apr&nbsp;25</span></td></tr>
+        <tr><td data-label="ISO week">17</td><td data-label="Monday"><span class="d-long">Monday, April 26</span><span class="d-short">Apr&nbsp;26</span></td><td data-label="Sunday"><span class="d-long">Sunday, May&nbsp;2,&nbsp;2027</span><span class="d-short">May&nbsp;2</span></td></tr>
+        <tr><td data-label="ISO week">18</td><td data-label="Monday"><span class="d-long">Monday, May 3</span><span class="d-short">May&nbsp;3</span></td><td data-label="Sunday"><span class="d-long">Sunday, May&nbsp;9,&nbsp;2027</span><span class="d-short">May&nbsp;9</span></td></tr>
+        <tr><td data-label="ISO week">19</td><td data-label="Monday"><span class="d-long">Monday, May 10</span><span class="d-short">May&nbsp;10</span></td><td data-label="Sunday"><span class="d-long">Sunday, May&nbsp;16,&nbsp;2027</span><span class="d-short">May&nbsp;16</span></td></tr>
+        <tr><td data-label="ISO week">20</td><td data-label="Monday"><span class="d-long">Monday, May 17</span><span class="d-short">May&nbsp;17</span></td><td data-label="Sunday"><span class="d-long">Sunday, May&nbsp;23,&nbsp;2027</span><span class="d-short">May&nbsp;23</span></td></tr>
+        <tr><td data-label="ISO week">21</td><td data-label="Monday"><span class="d-long">Monday, May 24</span><span class="d-short">May&nbsp;24</span></td><td data-label="Sunday"><span class="d-long">Sunday, May&nbsp;30,&nbsp;2027</span><span class="d-short">May&nbsp;30</span></td></tr>
+        <tr><td data-label="ISO week">22</td><td data-label="Monday"><span class="d-long">Monday, May 31</span><span class="d-short">May&nbsp;31</span></td><td data-label="Sunday"><span class="d-long">Sunday, June&nbsp;6,&nbsp;2027</span><span class="d-short">Jun&nbsp;6</span></td></tr>
+        <tr><td data-label="ISO week">23</td><td data-label="Monday"><span class="d-long">Monday, June 7</span><span class="d-short">Jun&nbsp;7</span></td><td data-label="Sunday"><span class="d-long">Sunday, June&nbsp;13,&nbsp;2027</span><span class="d-short">Jun&nbsp;13</span></td></tr>
+        <tr><td data-label="ISO week">24</td><td data-label="Monday"><span class="d-long">Monday, June 14</span><span class="d-short">Jun&nbsp;14</span></td><td data-label="Sunday"><span class="d-long">Sunday, June&nbsp;20,&nbsp;2027</span><span class="d-short">Jun&nbsp;20</span></td></tr>
+        <tr><td data-label="ISO week">25</td><td data-label="Monday"><span class="d-long">Monday, June 21</span><span class="d-short">Jun&nbsp;21</span></td><td data-label="Sunday"><span class="d-long">Sunday, June&nbsp;27,&nbsp;2027</span><span class="d-short">Jun&nbsp;27</span></td></tr>
+        <tr><td data-label="ISO week">26</td><td data-label="Monday"><span class="d-long">Monday, June 28</span><span class="d-short">Jun&nbsp;28</span></td><td data-label="Sunday"><span class="d-long">Sunday, July&nbsp;4,&nbsp;2027</span><span class="d-short">Jul&nbsp;4</span></td></tr>
+        <tr><td data-label="ISO week">27</td><td data-label="Monday"><span class="d-long">Monday, July 5</span><span class="d-short">Jul&nbsp;5</span></td><td data-label="Sunday"><span class="d-long">Sunday, July&nbsp;11,&nbsp;2027</span><span class="d-short">Jul&nbsp;11</span></td></tr>
+        <tr><td data-label="ISO week">28</td><td data-label="Monday"><span class="d-long">Monday, July 12</span><span class="d-short">Jul&nbsp;12</span></td><td data-label="Sunday"><span class="d-long">Sunday, July&nbsp;18,&nbsp;2027</span><span class="d-short">Jul&nbsp;18</span></td></tr>
+        <tr><td data-label="ISO week">29</td><td data-label="Monday"><span class="d-long">Monday, July 19</span><span class="d-short">Jul&nbsp;19</span></td><td data-label="Sunday"><span class="d-long">Sunday, July&nbsp;25,&nbsp;2027</span><span class="d-short">Jul&nbsp;25</span></td></tr>
+        <tr><td data-label="ISO week">30</td><td data-label="Monday"><span class="d-long">Monday, July 26</span><span class="d-short">Jul&nbsp;26</span></td><td data-label="Sunday"><span class="d-long">Sunday, August&nbsp;1,&nbsp;2027</span><span class="d-short">Aug&nbsp;1</span></td></tr>
+        <tr><td data-label="ISO week">31</td><td data-label="Monday"><span class="d-long">Monday, August 2</span><span class="d-short">Aug&nbsp;2</span></td><td data-label="Sunday"><span class="d-long">Sunday, August&nbsp;8,&nbsp;2027</span><span class="d-short">Aug&nbsp;8</span></td></tr>
+        <tr><td data-label="ISO week">32</td><td data-label="Monday"><span class="d-long">Monday, August 9</span><span class="d-short">Aug&nbsp;9</span></td><td data-label="Sunday"><span class="d-long">Sunday, August&nbsp;15,&nbsp;2027</span><span class="d-short">Aug&nbsp;15</span></td></tr>
+        <tr><td data-label="ISO week">33</td><td data-label="Monday"><span class="d-long">Monday, August 16</span><span class="d-short">Aug&nbsp;16</span></td><td data-label="Sunday"><span class="d-long">Sunday, August&nbsp;22,&nbsp;2027</span><span class="d-short">Aug&nbsp;22</span></td></tr>
+        <tr><td data-label="ISO week">34</td><td data-label="Monday"><span class="d-long">Monday, August 23</span><span class="d-short">Aug&nbsp;23</span></td><td data-label="Sunday"><span class="d-long">Sunday, August&nbsp;29,&nbsp;2027</span><span class="d-short">Aug&nbsp;29</span></td></tr>
+        <tr><td data-label="ISO week">35</td><td data-label="Monday"><span class="d-long">Monday, August 30</span><span class="d-short">Aug&nbsp;30</span></td><td data-label="Sunday"><span class="d-long">Sunday, September&nbsp;5,&nbsp;2027</span><span class="d-short">Sep&nbsp;5</span></td></tr>
+        <tr><td data-label="ISO week">36</td><td data-label="Monday"><span class="d-long">Monday, September 6</span><span class="d-short">Sep&nbsp;6</span></td><td data-label="Sunday"><span class="d-long">Sunday, September&nbsp;12,&nbsp;2027</span><span class="d-short">Sep&nbsp;12</span></td></tr>
+        <tr><td data-label="ISO week">37</td><td data-label="Monday"><span class="d-long">Monday, September 13</span><span class="d-short">Sep&nbsp;13</span></td><td data-label="Sunday"><span class="d-long">Sunday, September&nbsp;19,&nbsp;2027</span><span class="d-short">Sep&nbsp;19</span></td></tr>
+        <tr><td data-label="ISO week">38</td><td data-label="Monday"><span class="d-long">Monday, September 20</span><span class="d-short">Sep&nbsp;20</span></td><td data-label="Sunday"><span class="d-long">Sunday, September&nbsp;26,&nbsp;2027</span><span class="d-short">Sep&nbsp;26</span></td></tr>
+        <tr><td data-label="ISO week">39</td><td data-label="Monday"><span class="d-long">Monday, September 27</span><span class="d-short">Sep&nbsp;27</span></td><td data-label="Sunday"><span class="d-long">Sunday, October&nbsp;3,&nbsp;2027</span><span class="d-short">Oct&nbsp;3</span></td></tr>
+        <tr><td data-label="ISO week">40</td><td data-label="Monday"><span class="d-long">Monday, October 4</span><span class="d-short">Oct&nbsp;4</span></td><td data-label="Sunday"><span class="d-long">Sunday, October&nbsp;10,&nbsp;2027</span><span class="d-short">Oct&nbsp;10</span></td></tr>
+        <tr><td data-label="ISO week">41</td><td data-label="Monday"><span class="d-long">Monday, October 11</span><span class="d-short">Oct&nbsp;11</span></td><td data-label="Sunday"><span class="d-long">Sunday, October&nbsp;17,&nbsp;2027</span><span class="d-short">Oct&nbsp;17</span></td></tr>
+        <tr><td data-label="ISO week">42</td><td data-label="Monday"><span class="d-long">Monday, October 18</span><span class="d-short">Oct&nbsp;18</span></td><td data-label="Sunday"><span class="d-long">Sunday, October&nbsp;24,&nbsp;2027</span><span class="d-short">Oct&nbsp;24</span></td></tr>
+        <tr><td data-label="ISO week">43</td><td data-label="Monday"><span class="d-long">Monday, October 25</span><span class="d-short">Oct&nbsp;25</span></td><td data-label="Sunday"><span class="d-long">Sunday, October&nbsp;31,&nbsp;2027</span><span class="d-short">Oct&nbsp;31</span></td></tr>
+        <tr><td data-label="ISO week">44</td><td data-label="Monday"><span class="d-long">Monday, November 1</span><span class="d-short">Nov&nbsp;1</span></td><td data-label="Sunday"><span class="d-long">Sunday, November&nbsp;7,&nbsp;2027</span><span class="d-short">Nov&nbsp;7</span></td></tr>
+        <tr><td data-label="ISO week">45</td><td data-label="Monday"><span class="d-long">Monday, November 8</span><span class="d-short">Nov&nbsp;8</span></td><td data-label="Sunday"><span class="d-long">Sunday, November&nbsp;14,&nbsp;2027</span><span class="d-short">Nov&nbsp;14</span></td></tr>
+        <tr><td data-label="ISO week">46</td><td data-label="Monday"><span class="d-long">Monday, November 15</span><span class="d-short">Nov&nbsp;15</span></td><td data-label="Sunday"><span class="d-long">Sunday, November&nbsp;21,&nbsp;2027</span><span class="d-short">Nov&nbsp;21</span></td></tr>
+        <tr><td data-label="ISO week">47</td><td data-label="Monday"><span class="d-long">Monday, November 22</span><span class="d-short">Nov&nbsp;22</span></td><td data-label="Sunday"><span class="d-long">Sunday, November&nbsp;28,&nbsp;2027</span><span class="d-short">Nov&nbsp;28</span></td></tr>
+        <tr><td data-label="ISO week">48</td><td data-label="Monday"><span class="d-long">Monday, November 29</span><span class="d-short">Nov&nbsp;29</span></td><td data-label="Sunday"><span class="d-long">Sunday, December&nbsp;5,&nbsp;2027</span><span class="d-short">Dec&nbsp;5</span></td></tr>
+        <tr><td data-label="ISO week">49</td><td data-label="Monday"><span class="d-long">Monday, December 6</span><span class="d-short">Dec&nbsp;6</span></td><td data-label="Sunday"><span class="d-long">Sunday, December&nbsp;12,&nbsp;2027</span><span class="d-short">Dec&nbsp;12</span></td></tr>
+        <tr><td data-label="ISO week">50</td><td data-label="Monday"><span class="d-long">Monday, December 13</span><span class="d-short">Dec&nbsp;13</span></td><td data-label="Sunday"><span class="d-long">Sunday, December&nbsp;19,&nbsp;2027</span><span class="d-short">Dec&nbsp;19</span></td></tr>
+        <tr><td data-label="ISO week">51</td><td data-label="Monday"><span class="d-long">Monday, December 20</span><span class="d-short">Dec&nbsp;20</span></td><td data-label="Sunday"><span class="d-long">Sunday, December&nbsp;26,&nbsp;2027</span><span class="d-short">Dec&nbsp;26</span></td></tr>
+        <tr><td data-label="ISO week">52</td><td data-label="Monday"><span class="d-long">Monday, December 27</span><span class="d-short">Dec&nbsp;27</span></td><td data-label="Sunday"><span class="d-long">Sunday, January&nbsp;2,&nbsp;2028</span><span class="d-short">Jan&nbsp;2, 2028</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -358,11 +374,11 @@
         </div>
         <div class="faq-item">
           <dt>What day is December 31, 2027?</dt>
-          <dd>Friday. December 31, 2027 is a Friday, and it is also the federal observed day for New Year's Day 2028, which falls on Saturday, January 1, 2028.</dd>
+          <dd>Friday. December 31, 2027 is a Friday, and it is also the federal observed day for New Year’s Day 2028, which falls on Saturday, January 1, 2028.</dd>
         </div>
         <div class="faq-item">
           <dt>How many US federal holidays are there in 2027?</dt>
-          <dd>There are 11 federal holidays in calendar year 2027. In addition, New Year's Day 2028 falls on Saturday, January 1, 2028, so it is observed on Friday, December 31, 2027.</dd>
+          <dd>There are 11 federal holidays in calendar year 2027. In addition, New Year’s Day 2028 falls on Saturday, January 1, 2028, so it is observed on Friday, December 31, 2027.</dd>
         </div>
         <div class="faq-item">
           <dt>When is Thanksgiving 2027?</dt>
@@ -391,7 +407,7 @@
   </main>
 
   <footer class="footer no-print">
-    <span>YearGrid 2027 &middot; Built by TomorrowsCode</span>
+    <span>YearGrid 2027 &middot; Built by <a class="footer-home" href="https://tomorrowscode.com/">TomorrowsCode</a></span>
     <span>All poster settings &amp; milestones are stored locally in your browser.</span>
   </footer>
 </body>
