@@ -10,8 +10,8 @@ import {
   getISOWeekNumber,
   formatIsoDate,
   US_HOLIDAYS_2027,
-} from "./calendar2027.js?v=2";
-import { PALETTES, BW_FREE_PALETTE, PRINT_SIZES, LAYOUTS } from "./config.js?v=2";
+} from "./calendar2027.js?v=3";
+import { PALETTES, BW_FREE_PALETTE, PRINT_SIZES, LAYOUTS } from "./config.js?v=3";
 
 function escXml(s) {
   return String(s ?? "")

@@ -3,6 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Remove any unlock value from the URL before loading Google Analytics -->
+  <script>
+  (function () {
+    function decoded(s) {
+      var d = String(s || "");
+      for (var i = 0; i < 3; i++) {
+        var n = d.replace(/%([0-9a-f]{2})/gi, function (_, h) { return String.fromCharCode(parseInt(h, 16)); });
+        if (n === d) break;
+        d = n;
+      }
+      return d;
+    }
+    function sensitive(s) {
+      return /unlocked|yg2027pro/i.test(decoded(s));
+    }
+    function sanitize(href) {
+      if (!href || !sensitive(href)) return href || "";
+      try {
+        var u = new URL(href);
+        var q = u.search.slice(1).split("&").filter(function (p) { return p && !sensitive(p); }).join("&");
+        var h = sensitive(u.hash) ? "" : u.hash;
+        var path = sensitive(u.pathname) ? "/yeargrid/" : u.pathname;
+        return u.origin + path + (q ? "?" + q : "") + h;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    var safe = true;
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("unlocked")) window.__yeargridUnlock = params.get("unlocked");
+      if (sensitive(location.href)) {
+        history.replaceState(history.state, "", sanitize(location.href));
+      }
+      if (sensitive(location.href)) safe = false;
+    } catch (e) {
+      safe = false;
+    }
+
+    var ref = document.referrer || "";
+    if (sensitive(ref)) {
+      ref = sanitize(ref);
+      try {
+        Object.defineProperty(document, "referrer", {
+          configurable: true,
+          get: function () { return ref; }
+        });
+      } catch (e) {
+        safe = false; // Do not load analytics if the original referrer cannot be hidden.
+      }
+    }
+
+    if (!safe || location.hostname !== "tomorrowscode.com") return;
+
+    // Google tag (gtag.js)
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("set", {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    gtag("config", "G-1JVWETNV8K", {
+      page_location: location.href,
+      page_referrer: ref,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    var s = document.createElement("script");
+    s.async = true;
+    s.referrerPolicy = "strict-origin";
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-1JVWETNV8K";
+    document.head.appendChild(s);
+
+    window.yeargridTrack = function (name, params) {
+      try {
+        if (sensitive(location.href)) return;
+        var p = Object.assign({}, params || {}, {
+          page_location: location.href,
+          page_referrer: ref
+        });
+        gtag("event", name, Object.assign(p, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        }));
+      } catch (e) {
+        // Analytics must never prevent checkout, unlocking, or downloading.
+      }
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+      if (!a) return;
+      var m = (a.getAttribute("href") || "").match(/(?:^|\/)downloads\/yeargrid-2027-(editorial|linear|quarterly|weeks52)-letter-bw\.svg$/);
+      if (m) window.yeargridTrack("free_download", { file_type: "svg", layout: m[1], source: "guide" });
+    });
+  })();
+  </script>
+
   <title>2027 Habit Tracker Printable: 52-Week Year Grid | YearGrid</title>
   <meta name="description" content="A printable 2027 habit tracker that lays out the year as a grid of weeks in two half-year columns. Free US Letter black-and-white download.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -87,10 +188,10 @@
   </script>
 
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../fonts/fonts.css?v=3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Crect x='5' y='5' width='10' height='10' fill='%23F6F2E9'/%3E%3Crect x='17' y='5' width='10' height='10' fill='%23C84B31'/%3E%3Crect x='5' y='17' width='10' height='10' fill='%23F6F2E9'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23F6F2E9'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=2">
-  <link rel="stylesheet" href="../content.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <link rel="stylesheet" href="../content.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -210,7 +311,7 @@
   </main>
 
   <footer class="footer no-print">
-    <span>YearGrid 2027 &middot; Built by <a class="footer-home" href="https://tomorrowscode.com/">TomorrowsCode</a></span>
+    <span class="footer-links"><span>YearGrid 2027 &middot; Built by <a class="footer-home" href="https://tomorrowscode.com/">TomorrowsCode</a></span><a class="footer-home footer-privacy" href="https://tomorrowscode.com/privacy/">Privacy</a></span>
     <span>All poster settings &amp; milestones are stored locally in your browser.</span>
   </footer>
 </body>

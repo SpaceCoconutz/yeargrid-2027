@@ -9,15 +9,15 @@ import {
   UNLOCK_TOKEN,
   STORAGE_KEY,
   PRO_STORAGE_KEY,
-} from "./config.js?v=2";
-import { formatReadableDate } from "./calendar2027.js?v=2";
+} from "./config.js?v=3";
+import { formatReadableDate } from "./calendar2027.js?v=3";
 import {
   buildPosterScene,
   renderSceneToSvg,
   buildDeskPlannerPages,
   getPageDimensions,
-} from "./poster-renderer.js?v=2";
-import { buildPdfBytes } from "./pdf-writer.js?v=2";
+} from "./poster-renderer.js?v=3";
+import { buildPdfBytes } from "./pdf-writer.js?v=3";
 
 // ---- State & Persistence ----
 function loadState() {
@@ -47,6 +47,9 @@ function saveState() {
   }
 }
 
+// The inline script in <head> removes the unlock value from the URL before Google
+// Analytics loads and keeps it in memory for this function. The URL fallback keeps
+// the unlock working if that inline script did not run.
 function checkProUnlock() {
   let unlocked = false;
   try {
@@ -56,8 +59,10 @@ function checkProUnlock() {
   }
 
   const params = new URLSearchParams(window.location.search);
+  const handed = window.__yeargridUnlock;
+  delete window.__yeargridUnlock;
   let justUnlocked = false;
-  if (params.get("unlocked") === UNLOCK_TOKEN) {
+  if (handed === UNLOCK_TOKEN || params.get("unlocked") === UNLOCK_TOKEN) {
     unlocked = true;
     justUnlocked = true;
     try {
@@ -65,12 +70,22 @@ function checkProUnlock() {
     } catch {
       // ignore
     }
+  }
+  if (params.has("unlocked")) {
     params.delete("unlocked");
     const qs = params.toString();
     const cleanUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
     window.history.replaceState({}, "", cleanUrl);
   }
   return { unlocked, justUnlocked };
+}
+
+function trackEvent(name, params) {
+  try {
+    if (typeof window.yeargridTrack === "function") window.yeargridTrack(name, params);
+  } catch {
+    // ignore analytics errors
+  }
 }
 
 let state = loadState();
@@ -338,6 +353,7 @@ function exportFreeLetterBwSvg() {
     `yeargrid-2027-${state.layout}-letter-bw.svg`
   );
   showToast("Downloaded US Letter B&W SVG");
+  trackEvent("free_download", { file_type: "svg", layout: state.layout, source: "studio" });
 }
 
 function exportProSvg() {
@@ -533,6 +549,19 @@ function bindEvents() {
   document.getElementById("btn-pro-png").addEventListener("click", exportProPng);
   document.getElementById("btn-pro-desk").addEventListener("click", exportProDeskPlannerPdf);
 
+  for (const id of ["top-upgrade-btn", "pro-buy-btn"]) {
+    const link = document.getElementById(id);
+    const sendCheckout = () => trackEvent("begin_checkout", {
+      value: 5,
+      currency: "USD",
+      items: [{ item_id: "yeargrid-2027-print-studio", item_name: "Print Studio Pack", price: 5, quantity: 1 }],
+    });
+    link.addEventListener("click", sendCheckout);
+    link.addEventListener("auxclick", (e) => {
+      if (e.button === 1) sendCheckout();
+    });
+  }
+
   document.getElementById("dismiss-banner").addEventListener("click", () => {
     unlockBanner.hidden = true;
   });
@@ -545,4 +574,17 @@ renderAll();
 if (unlockInfo.justUnlocked) {
   unlockBanner.hidden = false;
   showToast("Print Studio Pack unlocked");
+
+  // Not a "purchase": the unlock link is static and does not verify a payment.
+  if (typeof window.yeargridTrack === "function") {
+    const key = "yeargrid_2027_pro_unlock_tracked_v1";
+    let already = false;
+    try {
+      already = localStorage.getItem(key) === "1";
+      localStorage.setItem(key, "1");
+    } catch {
+      // ignore
+    }
+    if (!already) trackEvent("pro_unlock", {});
+  }
 }

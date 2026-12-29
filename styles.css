@@ -533,6 +533,15 @@ select:focus {
   text-underline-offset: 2px;
 }
 
+.panel-actions .link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+}
+
 .link-btn.muted {
   color: var(--muted);
 }
@@ -671,8 +680,15 @@ select:focus {
 
 .export-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+}
+
+.export-row > .btn {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .pro-box {
@@ -961,5 +977,12 @@ select:focus {
   }
   .stage-caption .seo-heading {
     font-size: 16px;
+  }
+}
+
+/* Very narrow phones: stack the export buttons so their labels fit */
+@media (max-width: 380px) {
+  .export-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
