@@ -75,6 +75,18 @@ function checkProUnlock() {
 
 let state = loadState();
 const unlockInfo = checkProUnlock();
+
+// Deep link from the /yeargrid/ guide pages: ?layout=linear|weeks52|quarterly|editorial
+// Switches only the layout. Saved milestones and every other setting are kept.
+// Runs after checkProUnlock(), which removes only the "unlocked" param and keeps "layout".
+function applyLayoutFromQuery() {
+  const requested = new URLSearchParams(window.location.search).get("layout");
+  if (!requested || !LAYOUTS.some((l) => l.id === requested)) return;
+  if (state.layout === requested) return;
+  state.layout = requested;
+  saveState();
+}
+applyLayoutFromQuery();
 let isPro = unlockInfo.unlocked;
 let selectedDate = null;
 let selectedMsColor = MILESTONE_COLORS[0].hex;
